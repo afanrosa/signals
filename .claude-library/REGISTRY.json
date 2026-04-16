@@ -1,0 +1,60 @@
+{
+  "version": "2.0.0",
+  "project": "Signal",
+  "description": "Minimal agent registry for Signal",
+  "agents": {
+    "architect": {
+      "name": "architect",
+      "path": ".claude-library/agents/core/architect.md",
+      "subagent_type": "architect",
+      "description": "Design structure and data models",
+      "tools": ["Read", "Write", "Grep", "Glob"],
+      "triggers": ["design", "architecture", "structure", "model", "plan"],
+      "category": "core",
+      "priority": 1
+    },
+    "engineer": {
+      "name": "engineer",
+      "path": ".claude-library/agents/core/engineer.md",
+      "description": "Implement features and fixes",
+      "tools": ["*"],
+      "triggers": ["implement", "build", "code", "fix", "create", "add"],
+      "category": "core",
+      "priority": 1
+    },
+    "reviewer": {
+      "name": "reviewer",
+      "path": ".claude-library/agents/core/reviewer.md",
+      "subagent_type": "reviewer",
+      "description": "Review code quality and security",
+      "tools": ["Read", "Grep", "Glob"],
+      "triggers": ["review", "check", "security", "quality", "audit"],
+      "category": "core",
+      "priority": 2
+    }
+  },
+  "commands": {
+    "build": {
+      "path": ".claude/commands/build.md",
+      "description": "Build features: architect → engineer → reviewer",
+      "agents": ["architect", "engineer", "reviewer"],
+      "workflow": "sequential"
+    },
+    "launch-agent": {
+      "path": ".claude/commands/launch-agent.md",
+      "description": "Route task to best agent and model",
+      "workflow": "single"
+    },
+    "review-code": {
+      "path": ".claude/commands/review-code.md",
+      "description": "Review uncommitted, staged, or PR changes",
+      "agents": ["reviewer"],
+      "workflow": "single"
+    }
+  },
+  "settings": {
+    "auto_load_agents": false,
+    "max_parallel_agents": 3,
+    "complexity": "simple"
+  }
+}
